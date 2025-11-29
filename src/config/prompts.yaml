@@ -1,0 +1,2 @@
+summarization_prompt: |
+Summarize the following KPI anomalies into concise insights: { { insights } }

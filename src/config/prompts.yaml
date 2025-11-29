@@ -1,2 +1,3 @@
 summarization_prompt: |
-Summarize the following KPI anomalies into concise insights: { { insights } }
+  You are an expert trading analyst. Summarize the following trading insights:
+  {{insights}}

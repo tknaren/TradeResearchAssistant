@@ -1,4 +1,5 @@
 pandas
 matplotlib
-openai
 pyyaml
+yfinance
+google-generativeai

@@ -1,13 +1,15 @@
-from openai import OpenAI
+"""
+Uses Google's Gemini API to summarize insights.
+"""
+import os
+import google.generativeai as genai
 
 
 class KPISummarizer:
     def __init__(self, api_key: str):
-        self.client = OpenAI(api_key=api_key)
-
+        genai.configure(api_key=api_key)
+        self.model = genai.GenerativeModel("gemini-pro")
 
     def summarize(self, insights: str):
-        response = self.client.chat.completions.create(
-        model="gpt-4.1-mini",
-        messages=[{"role": "user", "content": insights}])
-        return response.choices[0].message.content
+        response = self.model.generate_content(insights)
+        return response.text
